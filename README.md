@@ -4,10 +4,16 @@ Rejoue la dernière action du document, comme F4 dans Google Sheets : insérer u
 
 ## Installation
 
-1. Dans Grist, ajouter un widget **Personnalisé**. Il peut être replié : il continue de fonctionner.
-2. URL : `https://lombre33.github.io/grist-widget-Redo/`
-3. Accès : **Accès complet au document**.
-4. Facultatif : dans « Sélectionner par », choisir la table de travail, pour que le clic suive la ligne sélectionnée.
+Deux fichiers seulement : `index.html` (HTML + CSS) et `redo.js`.
+
+**Avec le Custom Widget Builder de Grist** (rien à héberger) :
+1. Ajouter un widget **Personnalisé** et choisir **Custom Widget Builder**.
+2. Coller `index.html` dans l'onglet **HTML** et `redo.js` dans l'onglet **JavaScript**, puis **Preview** et **Save**.
+3. Accepter l'**accès complet au document** quand Grist le demande.
+
+**Ou par URL** : widget **Personnalisé**, URL `https://lombre33.github.io/grist-widget-Redo/`, accès complet.
+
+Dans les deux cas, le widget peut être replié : il continue de fonctionner. Facultatif : dans « Sélectionner par », choisir la table de travail, pour que le clic suive la ligne sélectionnée.
 
 ## Utilisation
 
@@ -32,6 +38,5 @@ Ce qui s'adapte à la cellule visée :
 ## Sécurité
 
 - Aucune dépendance hors de `grist-plugin-api.js` (docs.getgrist.com).
-- Politique CSP : seuls ce dépôt et docs.getgrist.com peuvent fournir du script (`'unsafe-eval'` est requis par la version de `grist-plugin-api.js` servie par docs.getgrist.com).
 - L'historique est lu avec un jeton **en lecture seule**. Les écritures passent par `applyUserActions`, donc par les droits de l'utilisateur.
 - Aucun contenu du document n'est affiché ni envoyé ailleurs qu'au serveur Grist.

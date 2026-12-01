@@ -1,6 +1,5 @@
 <!doctype html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://docs.getgrist.com 'unsafe-eval'; style-src 'unsafe-inline'; connect-src *">
 <title>Refaire</title>
 <style>
   :root { color-scheme: light dark; font: 13px system-ui, sans-serif; }
@@ -10,4 +9,5 @@
 </style>
 <button id="btn" title="Ctrl+; dans une cellule, ou clic ici : refaire la dernière action">↻ Refaire</button>
 <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
-<script src="redo.js"></script>
+<!-- Sur GitHub Pages, charge redo.js. Dans le Custom Widget Builder, redo.js se colle dans l'onglet JavaScript. -->
+<script>/grist-widget-redo/i.test(location.pathname) && document.write('<script src="redo.js"><\/script>')</script>
