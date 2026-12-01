@@ -28,6 +28,6 @@ Faites une action dans Grist, puis cliquez sur **↻ Refaire**. Tant que le widg
 ## Sécurité
 
 - Aucune dépendance hors de `grist-plugin-api.js` (docs.getgrist.com).
-- Politique CSP stricte : seuls ce dépôt et docs.getgrist.com peuvent fournir du script.
+- Politique CSP : seuls ce dépôt et docs.getgrist.com peuvent fournir du script (`'unsafe-eval'` est requis par la version de `grist-plugin-api.js` servie par docs.getgrist.com).
 - L'historique est lu avec un jeton **en lecture seule**. Les écritures passent par `applyUserActions`, donc par les droits de l'utilisateur.
 - Aucun contenu du document n'est affiché ni envoyé ailleurs qu'au serveur Grist.
