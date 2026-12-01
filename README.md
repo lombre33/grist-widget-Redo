@@ -1,26 +1,30 @@
 # Refaire (widget Grist)
 
-Rejoue la dernière action du document, comme F4 dans Google Sheets : insérer une colonne, ajouter une table, supprimer une ligne, saisir une valeur…
+Rejoue la dernière action du document, comme F4 dans Google Sheets : insérer une colonne, ajouter une table, supprimer une ligne, saisir une valeur, mettre en forme une colonne…
 
 ## Installation
 
-1. Dans Grist, ajouter un widget **Personnalisé** (il peut être tout petit).
+1. Dans Grist, ajouter un widget **Personnalisé**. Il peut être replié : il continue de fonctionner.
 2. URL : `https://lombre33.github.io/grist-widget-Redo/`
 3. Accès : **Accès complet au document**.
-4. Dans « Sélectionner par », choisir la table sur laquelle vous travaillez, pour que le widget suive la ligne sélectionnée.
+4. Facultatif : dans « Sélectionner par », choisir la table de travail, pour que le clic suive la ligne sélectionnée.
 
 ## Utilisation
 
-Faites une action dans Grist, puis cliquez sur **↻ Refaire**. Tant que le widget garde le focus, **F4**, **Entrée** ou **Espace** refont l'action encore.
+- **Ctrl+;** dans une cellule de la grille : refait la dernière action à cet endroit. Grist y insère la date du jour, le widget la voit passer, l'annule et rejoue l'action précédente sur cette ligne et cette colonne.
+- **Clic** sur le widget : refait la dernière action sur la ligne sélectionnée. Tant que le widget garde le focus, **F4**, **Entrée** ou **Espace** la refont encore.
+- **Ctrl+Z** annule le tout en une fois.
 
-- Une action en plusieurs étapes (ex. « Insérer une colonne ») est rejouée en entier.
-- Modifier ou supprimer **une** ligne de la table suivie s'applique à la ligne sélectionnée.
-- Le reste est rejoué tel quel.
+Ce qui s'adapte à la cellule visée :
+- modifier ou supprimer une ligne : appliqué à la ligne visée (et à la colonne visée pour une valeur) ;
+- modifier, renommer ou supprimer une colonne, changer son format : appliqué à la colonne visée ;
+- le reste (ajouter une colonne, une table, une ligne…) est rejoué tel quel, étapes liées comprises.
 
 ## Limites
 
-- **Pas de touche dans la grille.** Le widget est une iframe isolée : le navigateur ne lui transmet le clavier que quand on a cliqué dedans. Un widget replié ne peut donc pas être déclenché.
-- **La colonne sélectionnée est inconnue** du widget. Les actions sur une colonne (renommer, changer le type, supprimer) visent la même colonne qu'à l'origine.
+- Aucune touche de la grille n'arrive au widget (c'est une iframe d'une autre origine), d'où le détour par Ctrl+;. Tant que le widget est sur la page, Ctrl+; ne sert donc plus à insérer la date du jour, et saisir à la main la date du jour seule dans une cellule déclenche aussi le widget.
+- Ctrl+; sur une cellule de formule ou sur la ligne « nouvelle » ne déclenche rien.
+- Le widget interroge l'historique environ une fois par seconde.
 - « Dernière action » = la dernière du document, quel que soit l'utilisateur.
 - Il faut pouvoir lire tout le document (pas de règle d'accès qui en masque une partie), car l'historique est lu via l'API `/sql`.
 - L'historique (`_gristsys_ActionHistory`) est un format interne de Grist, qui pourrait changer.
